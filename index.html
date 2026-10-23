@@ -3,37 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pausiar | Portfolio tech de webs, Android, IA y automatizaciones</title>
-    <meta name="description" content="Portfolio actualizado de Pausiar: 80 repositorios públicos, desarrollo web, Android, IA aplicada, automatizaciones, FiveM, herramientas open-source y proyectos recientes de 2026.">
-    <meta name="keywords" content="Pausiar, portfolio, FiveM, Lua, desarrollo web, Android, automatizaciones, open source, JavaScript, Python, GitHub Pages">
+    <title>Pausiar | Portfolio: Web, Android, IA, Automatización y Open Source</title>
+    <meta name="description" content="Portfolio técnico de Pausiar: desarrollo web, apps Android/Kotlin, IA aplicada, automatizaciones, scripting FiveM/Lua y herramientas open-source. 80+ repos públicos, proyectos reales y demos en vivo.">
+    <meta name="keywords" content="Pausiar, portfolio, desarrollador web, Android, Kotlin, JavaScript, TypeScript, Python, Lua, FiveM, IA, automatización, open source, GitHub">
     <meta name="author" content="Pausiar">
     <meta name="theme-color" content="#070b18">
-    <meta property="og:title" content="Pausiar | Portfolio tech de webs, Android, IA y automatizaciones">
-    <meta property="og:description" content="Portfolio técnico de Pausiar con webs, apps Android, IA aplicada, automatizaciones, scripts FiveM y herramientas open-source.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Pausiar | Portfolio: Web, Android, IA y Automatización">
+    <meta property="og:description" content="Portfolio técnico con proyectos reales: webs, apps Android, IA, automatizaciones, FiveM y open source. Demos en vivo y código abierto.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pausiar.github.io/">
     <meta property="og:image" content="https://pausiar.github.io/assets/og-card.svg">
+    <meta property="og:site_name" content="Pausiar Portfolio">
+    
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pausiar | FiveM, web apps y automatización">
-    <meta name="twitter:description" content="Webs, apps Android, IA aplicada, automatizaciones y proyectos open-source.">
+    <meta name="twitter:title" content="Pausiar | Portfolio: Web, Android, IA y Automatización">
+    <meta name="twitter:description" content="Portfolio técnico con proyectos reales: webs, apps Android, IA, automatizaciones, FiveM y open source.">
+    <meta name="twitter:image" content="https://pausiar.github.io/assets/og-card.svg">
+    
     <link rel="canonical" href="https://pausiar.github.io/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pausiar",
+        "url": "https://pausiar.github.io/",
+        "sameAs": [
+            "https://github.com/Pausiar",
+            "mailto:ogpausiar@gmail.com"
+        ],
+        "description": "Desarrollador full-stack: web, Android, IA aplicada, automatizaciones, FiveM scripting y open source.",
+        "knowsAbout": ["JavaScript", "TypeScript", "Kotlin", "Java", "Python", "Lua", "CSS", "HTML", "React", "Node.js", "Android SDK", "FiveM", "GitHub Actions", "CI/CD"],
+        "jobTitle": "Desarrollador Full-Stack",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Pausiar"
+        }
+    }
+    </script>
 </head>
 <body>
     <div class="site-bg" aria-hidden="true"></div>
+    <canvas id="three-canvas" class="three-canvas" aria-hidden="true"></canvas>
 
-    <header class="site-header" id="top">
+    <header class="site-header" id="top" role="banner">
         <nav class="nav shell" aria-label="Navegación principal">
-            <a class="brand" href="#top" aria-label="Ir al inicio">
+            <a class="brand" href="#top" aria-label="Ir al inicio - Pausiar Portfolio">
                 <span class="brand-mark" aria-hidden="true">P</span>
                 <span>Pausiar</span>
             </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
                 <span class="sr-only">Abrir menú</span>
                 <span></span><span></span><span></span>
             </button>
-            <div class="nav-menu" id="nav-menu">
+            <div class="nav-menu" id="nav-menu" role="navigation">
                 <a href="#projects">Proyectos</a>
                 <a href="#github-snapshot">GitHub 2026</a>
                 <a href="#services">Servicios</a>
@@ -42,7 +75,7 @@
                 <a href="#contact">Contacto</a>
                 <a href="legal/privacy.html">Legal</a>
             </div>
-            <a class="nav-action" href="https://github.com/Pausiar" target="_blank" rel="noopener noreferrer">
+            <a class="nav-action" href="https://github.com/Pausiar" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de GitHub">
                 GitHub
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg>
             </a>
@@ -50,11 +83,12 @@
     </header>
 
     <main>
+        <!-- Hero Section -->
         <section class="hero shell" aria-labelledby="hero-title">
             <div class="hero-copy">
-                <p class="eyebrow">Portfolio actualizado · 80 repositorios públicos</p>
-                <h1 id="hero-title">Pausiar construye webs, apps Android, IA aplicada, automatizaciones y tooling con foco práctico.</h1>
-                <p class="hero-lead">Portfolio técnico actualizado con la actividad pública de GitHub: 80 repositorios, proyectos recientes de 2026, webs estáticas, apps Kotlin/Android, JavaScript, Java, TypeScript, Python, Lua/FiveM y documentación lista para publicar.</p>
+                <p class="eyebrow" data-text="Portfolio actualizado · 80+ repositorios públicos · Jun 2026">Portfolio actualizado · 80+ repositorios públicos · Jun 2026</p>
+                <h1 id="hero-title">Pausiar construye <span class="highlight">webs</span>, <span class="highlight">apps Android</span>, <span class="highlight">IA aplicada</span>, <span class="highlight">automatizaciones</span> y <span class="highlight">tooling</span> con foco práctico.</h1>
+                <p class="hero-lead">Portfolio técnico con la actividad pública de GitHub: 80+ repositorios, proyectos recientes 2026, webs estáticas, apps Kotlin/Android, JavaScript, TypeScript, Python, Lua/FiveM y documentación lista para publicar.</p>
                 <div class="hero-actions" aria-label="Acciones principales">
                     <a class="btn btn-primary" href="#projects">
                         Ver proyectos
@@ -66,7 +100,7 @@
                     </a>
                 </div>
                 <div class="hero-proof" aria-label="Áreas de especialidad">
-                    <span>80 repos públicos</span><span>Web</span><span>Android</span><span>IA aplicada</span><span>Automatización</span><span>FiveM</span><span>Open-source</span>
+                    <span>80+ repos públicos</span><span>Web</span><span>Android</span><span>IA aplicada</span><span>Automatización</span><span>FiveM/Lua</span><span>Open-source</span>
                 </div>
             </div>
             <aside class="profile-panel" aria-label="Resumen de Pausiar">
@@ -77,47 +111,65 @@
                     <p>Webs, apps, docs y automatizaciones para productos digitales con experiencia clara y rápida.</p>
                 </div>
                 <dl class="profile-stats">
-                    <div><dt>Repos</dt><dd>80 públicos</dd></div>
-                    <div><dt>Último update</dt><dd>Jun 2026</dd></div>
-                    <div><dt>Stack</dt><dd>JS, Kotlin, Java</dd></div>
+                    <div><dt>Repos públicos</dt><dd id="stats-repos">—</dd></div>
+                    <div><dt>Stars totales</dt><dd id="stats-stars">—</dd></div>
+                    <div><dt>Último push</dt><dd id="stats-last-push">—</dd></div>
+                    <div><dt>Lenguajes</dt><dd id="stats-langs">—</dd></div>
                 </dl>
             </aside>
         </section>
 
-        <section class="marquee" aria-label="Especialidades">
-            <div class="marquee-track">
-                <span>Web apps</span><span>Android</span><span>IA aplicada</span><span>APIs</span><span>Automatizaciones</span><span>Docs</span><span>FiveM</span><span>Open-source</span><span>GitHub 2026</span>
-                <span>Web apps</span><span>Android</span><span>IA aplicada</span><span>APIs</span><span>Automatizaciones</span><span>Docs</span><span>FiveM</span><span>Open-source</span>
+        <!-- Marquee -->
+        <section class="marquee" aria-label="Especialidades técnicas">
+            <div class="marquee-track" aria-hidden="true">
+                <span>Web apps</span><span>Android/Kotlin</span><span>IA aplicada</span><span>APIs REST</span><span>Automatizaciones</span><span>Documentación</span><span>FiveM/Lua</span><span>Open-source</span><span>GitHub 2026</span>
+                <span>Web apps</span><span>Android/Kotlin</span><span>IA aplicada</span><span>APIs REST</span><span>Automatizaciones</span><span>Documentación</span><span>FiveM/Lua</span><span>Open-source</span><span>GitHub 2026</span>
             </div>
         </section>
 
+        <!-- Featured Projects -->
         <section class="section shell" id="projects" aria-labelledby="projects-title">
             <div class="section-heading">
                 <p class="eyebrow">Work selected</p>
                 <h2 id="projects-title">Proyectos destacados</h2>
-                <p>Selección actualizada con los repositorios más recientes y representativos del perfil público: web, Android/Kotlin, Java, JavaScript, TypeScript, Python, documentación y herramientas.</p>
+                <p>Selección curada de repositorios públicos reales: webs en producción, apps Android publicadas, tooling de automatización, scripts FiveM y documentación técnica. Se excluyen ejercicios académicos de repaso (DAM).</p>
+                <div class="project-filters" role="group" aria-label="Filtrar proyectos por categoría">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+                    <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button class="filter-btn" data-filter="android" aria-pressed="false">Android</button>
+                    <button class="filter-btn" data-filter="automation" aria-pressed="false">Automatización</button>
+                    <button class="filter-btn" data-filter="fivem" aria-pressed="false">FiveM/Lua</button>
+                    <button class="filter-btn" data-filter="docs" aria-pressed="false">Docs</button>
+                </div>
             </div>
-            <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+            <div class="projects-grid" id="projects-grid" aria-live="polite" aria-label="Proyectos destacados">
+                <!-- Projects rendered by JS -->
+            </div>
+            <div class="projects-loading" id="projects-loading" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Cargando proyectos desde GitHub API...</p>
+            </div>
         </section>
 
-
+        <!-- GitHub Snapshot -->
         <section class="section shell github-snapshot" id="github-snapshot" aria-labelledby="github-snapshot-title">
             <div class="section-heading">
-                <p class="eyebrow">GitHub snapshot · julio 2026</p>
+                <p class="eyebrow">GitHub snapshot · 2026</p>
                 <h2 id="github-snapshot-title">Actividad pública puesta al día.</h2>
-                <p>El portfolio resume el perfil público de GitHub de Pausiar: 80 repositorios disponibles, 9 estrellas, proyectos actualizados hasta junio de 2026 y presencia en YouTube y TikTok.</p>
+                <p>Resumen del perfil público de GitHub: repositorios, estrellas, actividad reciente y tecnologías.</p>
             </div>
             <div class="snapshot-grid" aria-label="Resumen público de GitHub">
-                <article class="snapshot-card"><strong>80</strong><span>Repositorios públicos</span></article>
-                <article class="snapshot-card"><strong>9</strong><span>Stars recibidas</span></article>
-                <article class="snapshot-card"><strong>Jun 2026</strong><span>Actividad reciente</span></article>
-                <article class="snapshot-card"><strong>10+</strong><span>Lenguajes y áreas</span></article>
+                <article class="snapshot-card"><strong id="snap-repos">—</strong><span>Repos públicos</span></article>
+                <article class="snapshot-card"><strong id="snap-stars">—</strong><span>Stars totales</span></article>
+                <article class="snapshot-card"><strong id="snap-last-push">—</strong><span>Última actividad</span></article>
+                <article class="snapshot-card"><strong id="snap-langs">—</strong><span>Lenguajes principales</span></article>
             </div>
-            <div class="latest-list" aria-label="Repositorios recientes destacados">
-                <span>rep-servicios-procesos</span><span>ADA-rep</span><span>fit-track-android</span><span>openfy</span><span>realtime-translate</span><span>correturnos-pamesa</span><span>task-manager</span>
+            <div class="latest-list" aria-label="Repositorios recientes destacados" id="latest-repos">
+                <!-- Populated by JS -->
             </div>
         </section>
 
+        <!-- Services -->
         <section class="section services-band" id="services" aria-labelledby="services-title">
             <div class="shell services-layout">
                 <div class="section-heading">
@@ -126,58 +178,90 @@
                 </div>
                 <div class="services-grid">
                     <article class="service-item">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v1h1a3 3 0 0 1 3 3v1h1a2 2 0 1 1 0 4h-1v1a3 3 0 0 1-3 3h-1v1a3 3 0 1 1-6 0v-1H8a3 3 0 0 1-3-3v-1H4a2 2 0 1 1 0-4h1V9a3 3 0 0 1 3-3h1V5a3 3 0 0 1 3-3Zm-3 6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H9Zm1 3h2v2h-2v-2Zm4 0h2v2h-2v-2Z"/></svg>
+                        </div>
                         <h3>IA y automatización</h3>
                         <p>Herramientas, flujos con APIs y prototipos con IA aplicada para reducir tareas repetitivas y acelerar proyectos reales.</p>
+                        <ul class="service-tags">
+                            <li>Python</li><li>APIs</li><li>Workflows</li><li>Prototipos IA</li>
+                        </ul>
                     </article>
                     <article class="service-item">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h3v2H7v-2h3v-2H5a2 2 0 0 1-2-2V5Zm2 0v10h14V5H5Z"/></svg>
+                        </div>
                         <h3>Webs y dashboards</h3>
                         <p>Landings, portfolios, dashboards sencillos, documentación y experiencias responsive optimizadas para GitHub Pages.</p>
+                        <ul class="service-tags">
+                            <li>HTML/CSS/JS</li><li>TypeScript</li><li>GitHub Pages</li><li>Static sites</li>
+                        </ul>
                     </article>
                     <article class="service-item">
-                        <h3>Apps y scripting</h3>
-                        <p>Apps Android, recursos FiveM y utilidades técnicas documentadas para que otros puedan probarlas y mantenerlas.</p>
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H8Zm2 13h4v2h-4v-2Z"/></svg>
+                        </div>
+                        <h3>Apps Android y scripting</h3>
+                        <p>Apps nativas Kotlin, recursos FiveM/Lua y utilidades técnicas documentadas para que otros puedan probarlas y mantenerlas.</p>
+                        <ul class="service-tags">
+                            <li>Kotlin</li><li>Android SDK</li><li>FiveM/Lua</li><li>Java</li>
+                        </ul>
                     </article>
                 </div>
             </div>
         </section>
 
+        <!-- Stack -->
         <section class="section shell split" id="stack" aria-labelledby="stack-title">
             <div class="section-heading sticky-copy">
                 <p class="eyebrow">Toolkit</p>
                 <h2 id="stack-title">Tecnologías y herramientas</h2>
-                <p>Stack basado en el perfil público actualizado: CSS, JavaScript, Kotlin, HTML, Java, TypeScript, Python, C# y Lua, sin añadir dependencias pesadas a la web.</p>
+                <p>Stack basado en el perfil público actualizado: sin dependencias pesadas en la web, solo lo esencial para rendimiento máximo.</p>
             </div>
             <div class="stack-grid">
                 <article class="stack-card">
-                    <h3>FiveM & scripting</h3>
-                    <p>Recursos, scripts y paneles para comunidades, con foco en instalación clara y soporte.</p>
-                    <div class="tag-list"><span>Lua</span><span>FiveM</span><span>SQL</span><span>MySQL</span></div>
+                    <div class="stack-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 9h10a5 5 0 0 1 4.8 3.6l.7 2.5a3 3 0 0 1-5 2.9L15.6 16H8.4l-1.9 2a3 3 0 0 1-5-2.9l.7-2.5A5 5 0 0 1 7 9Zm1 2v2H6v2H4v-2H2v-2h2V9h2v2h2Zm9 .5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+                    </div>
+                    <h3>FiveM & Scripting Lua</h3>
+                    <p>Recursos, scripts y paneles para comunidades, con foco en instalación clara, rendimiento y soporte.</p>
+                    <div class="tag-list"><span>Lua</span><span>FiveM</span><span>SQL/MySQL</span><span>ox_lib</span><span>qb-core</span><span>ESX</span></div>
                 </article>
                 <article class="stack-card">
-                    <h3>Frontend</h3>
-                    <p>Interfaces rápidas y mantenibles para portfolios, documentación, dashboards y demos.</p>
-                    <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span></div>
+                    <div class="stack-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h3v2H7v-2h3v-2H5a2 2 0 0 1-2-2V5Zm2 0v10h14V5H5Z"/></svg>
+                    </div>
+                    <h3>Frontend & Web</h3>
+                    <p>Interfaces rápidas, mantenibles y accesibles para portfolios, documentación, dashboards y demos.</p>
+                    <div class="tag-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>Vite</span><span>GitHub Pages</span></div>
                 </article>
                 <article class="stack-card">
-                    <h3>Apps & sistemas</h3>
-                    <p>Prototipos móviles, herramientas con datos y proyectos conectados a APIs.</p>
-                    <div class="tag-list"><span>Java</span><span>Kotlin</span><span>C++</span><span>Postgres</span></div>
+                    <div class="stack-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H8Zm2 13h4v2h-4v-2Z"/></svg>
+                    </div>
+                    <h3>Apps & Sistemas</h3>
+                    <p>Prototipos móviles, herramientas con datos, backends ligeros y proyectos conectados a APIs.</p>
+                    <div class="tag-list"><span>Kotlin</span><span>Java</span><span>Python</span><span>C#</span><span>PostgreSQL</span><span>REST APIs</span></div>
                 </article>
                 <article class="stack-card">
-                    <h3>Open-source & delivery</h3>
-                    <p>Repositorios públicos, documentación técnica, despliegue estático y automatización.</p>
-                    <div class="tag-list"><span>GitHub</span><span>GitHub Pages</span><span>Docs</span><span>Python</span><span>C#</span></div>
+                    <div class="stack-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6V2Zm7 2H8v16h9V8h-4V4Zm-2 8h4v2h-4v-2Zm-1 4h5v2h-5v-2Z"/></svg>
+                    </div>
+                    <h3>Open-source & Delivery</h3>
+                    <p>Repositorios públicos, documentación técnica, despliegue estático, CI/CD y automatización.</p>
+                    <div class="tag-list"><span>GitHub</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Markdown</span><span>CI/CD</span><span>Docs-as-code</span></div>
                 </article>
             </div>
         </section>
 
+        <!-- About -->
         <section class="section shell about" id="about" aria-labelledby="about-title">
             <div class="about-card">
                 <div>
                     <p class="eyebrow">About</p>
                     <h2 id="about-title">Sobre Pausiar</h2>
                 </div>
-                <p>Pausiar mantiene un perfil público activo con 80 repositorios y trabajos en webs, apps Android, IA aplicada, automatizaciones, proyectos Java/TypeScript/Python y scripts FiveM. El enfoque es directo: que cada proyecto se entienda, sea fácil de probar y tenga una interfaz agradable desde el primer vistazo.</p>
+                <p>Pausiar mantiene un perfil público activo con 80+ repositorios y trabajos en webs, apps Android, IA aplicada, automatizaciones, proyectos Java/TypeScript/Python y scripts FiveM/Lua. El enfoque es directo: que cada proyecto se entienda, sea fácil de probar y tenga una interfaz agradable desde el primer vistazo.</p>
                 <div class="about-metrics" aria-label="Resumen de enfoque">
                     <span><strong>Web</strong> Interfaces, docs y Pages</span>
                     <span><strong>Android</strong> Kotlin y prototipos</span>
@@ -186,6 +270,7 @@
             </div>
         </section>
 
+        <!-- Contact -->
         <section class="section shell contact" id="contact" aria-labelledby="contact-title">
             <div class="contact-card">
                 <p class="eyebrow">Contact</p>
@@ -199,7 +284,7 @@
         </section>
     </main>
 
-    <footer class="footer shell">
+    <footer class="footer shell" role="contentinfo">
         <div>
             <p>Diseñado y construido por <strong>Pausiar</strong>.</p>
             <span>Portfolio personal publicado con GitHub Pages.</span>
@@ -214,6 +299,25 @@
         </nav>
     </footer>
 
+    <!-- Project Preview Modal -->
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" tabindex="-1"></div>
+        <div class="modal-content" role="document">
+            <button class="modal-close" aria-label="Cerrar vista previa">&times;</button>
+            <div class="modal-body">
+                <div class="modal-preview" id="modal-preview"></div>
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-description"></p>
+                    <div class="modal-tech" id="modal-tech"></div>
+                    <div class="modal-links" id="modal-links"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="assets/js/three-scene.js"></script>
 </body>
 </html>
