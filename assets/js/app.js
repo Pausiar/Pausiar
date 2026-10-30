@@ -17,14 +17,16 @@ const iconPaths = {
     docs: 'M6 2h8l5 5v15H6V2Zm7 2H8v16h9V8h-4V4Zm-2 8h4v2h-4v-2Zm-1 4h5v2h-5v-2Z',
     automation: 'M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Zm0 2.2 6 3V12c0 3.6-2.3 6.3-6 7.8-3.7-1.5-6-4.2-6-7.8V7.2l6-3ZM9 11h6v2H9v-2Z',
     game: 'M7 9h10a5 5 0 0 1 4.8 3.6l.7 2.5a3 3 0 0 1-5 2.9L15.6 16H8.4l-1.9 2a3 3 0 0 1-5-2.9l.7-2.5A5 5 0 0 1 7 9Zm1 2v2H6v2H4v-2H2v-2h2V9h2v2h2Zm9 .5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z',
-    fivem: 'M7 9h10a5 5 0 0 1 4.8 3.6l.7 2.5a3 3 0 0 1-5 2.9L15.6 16H8.4l-1.9 2a3 3 0 0 1-5-2.9l.7-2.5A5 5 0 0 1 7 9Zm1 2v2H6v2H4v-2H2v-2h2V9h2v2h2Zm9 .5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z'
+    fivem: 'M7 9h10a5 5 0 0 1 4.8 3.6l.7 2.5a3 3 0 0 1-5 2.9L15.6 16H8.4l-1.9 2a3 3 0 0 1-5-2.9l.7-2.5A5 5 0 0 1 7 9Zm1 2v2H6v2H4v-2H2v-2h2V9h2v2h2Zm9 .5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z',
+    github: 'M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z',
+    external: 'M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z'
 };
 
 // Patterns to identify course/academic repos (to exclude)
 const EXCLUDE_PATTERNS = [
-    /^repaso-/i,
     /^repaso/i,
-    /^ADA-/i,
+    /^rep-/i,
+    /^ejercicios-/i,
     /^ADA-/i,
     /^IPE-/i,
     /^Spring_/i,
@@ -34,13 +36,11 @@ const EXCLUDE_PATTERNS = [
     /^svproc-/i,
     /^Interfaces-/i,
     /^APICompleta-/i,
-    /^repaso/i,
     /^Android-/i, // Many Android- repos are course exercises
     /^JuegoSostenibilidad/i,
     /^check-space-docs/i,
     /^AutoClipStudio-DOCS/i,
     /^JARVIS_Docs/i,
-    /^ps_anticheat_docs/i,
     /^bablo-animations-assets/i,
     /^mapeados$/i,
     /^ox_inventory-reskin$/i,
@@ -62,38 +62,134 @@ const EXCLUDE_PATTERNS = [
     /^social-media-tools$/i,
     /^web-musica$/i,
     /^copilot-agents$/i,
-    /^NIMChat$/i
+    /^NIMChat$/i,
+    /^Pausiar$/i
 ];
 
-// Known projects with live previews (GitHub Pages)
+// Demo URLs for repos whose GitHub homepage is missing or outdated
 const LIVE_PREVIEWS = {
-    'talleres-manes-web': 'https://talleresmanes.es/',
+    'talleres-manes-web': 'https://pausiar.github.io/talleres-manes-web/',
     'ps_scripts-documentation': 'https://pausiar.github.io/ps_scripts-documentation/',
-    'rep-servicios-procesos': 'https://pausiar.github.io/rep-servicios-procesos/',
-    'ADA-rep': 'https://pausiar.github.io/ADA-rep/',
     'fit-track-android': 'https://pausiar.github.io/fit-track-android/',
     'realtime-translate': 'https://pausiar.github.io/realtime-translate/',
     'correturnos-pamesa': 'https://pausiar.github.io/correturnos-pamesa/',
     'Amplya-In-Out': 'https://pausiar.github.io/Amplya-In-Out/',
-    'repaso-ServerSocket': 'https://pausiar.github.io/repaso-ServerSocket/',
-    'ADA-1av': 'https://pausiar.github.io/ADA-1av/',
-    'repaso-IPE-final': 'https://pausiar.github.io/repaso-IPE-final/',
-    'repaso-OdooPy': 'https://pausiar.github.io/repaso-OdooPy/',
-    'RepasoSRVPROC': 'https://pausiar.github.io/RepasoSRVPROC/',
-    'Typo_Mod': 'https://pausiar.github.io/Typo_Mod/',
-    'ps-anticheat-dashboard': 'https://pausiar.github.io/ps-anticheat-dashboard/',
-    'ps_anticheat_docs': 'https://pausiar.github.io/ps_anticheat_docs/',
-    'JARVIS_Docs': 'https://pausiar.github.io/JARVIS_Docs/',
     'openfy': 'https://pausiar.github.io/openfy/',
-    'cs_gamglinb_site': 'https://skindrop-cs2.vercel.app',
-    'Pausiar': 'https://pausiar.github.io/'
+    'check-space': 'https://pausiar.github.io/check-space/',
+    'pyLearn': 'https://pausiar.github.io/pyLearn/',
+    'OpenSuperMarketWebSim': 'https://pausiar.github.io/OpenSuperMarketWebSim/'
 };
+
+// Private repos with a public demo; the code link is intentionally omitted
+const CURATED_PROJECTS = [
+    {
+        id: 'private-prostack', name: 'CS_ProstackProject', title: 'ProStack CS2',
+        description: 'Analítica de equipo y constructor de estrategias para CS2 con datos de demos.',
+        category: 'web', icon: 'web', tech: ['TypeScript', 'Web', 'CS2'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-10-30T01:55:44Z', pushedAt: '2026-10-30T01:55:44Z',
+        repoUrl: null, demoUrl: 'https://cs-prostack-project.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-nitroflow', name: 'NitroFlow', title: 'NitroFlow',
+        description: 'Optimizador inteligente para Windows: limpia y acelera el equipo sin configurar nada.',
+        category: 'automation', icon: 'automation', tech: ['TypeScript', 'Windows', 'Web'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-10-24T00:56:23Z', pushedAt: '2026-10-24T00:56:23Z',
+        repoUrl: null, demoUrl: 'https://web-tau-two-22.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-organicgrowth', name: 'web-organic-growth', title: 'OrganicGrowth AI',
+        description: 'Crecimiento orgánico con IA: SEO y GEO para posicionar negocios en buscadores y asistentes.',
+        category: 'automation', icon: 'ai', tech: ['TypeScript', 'IA', 'SEO'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-10-23T21:17:30Z', pushedAt: '2026-10-23T21:17:30Z',
+        repoUrl: null, demoUrl: 'https://web-organic-growth-main.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-trustscore', name: 'cs2-trustscore', title: 'CS2 Trust Score',
+        description: 'Comprobador del Trust Score de CS2 con datos de Steam, FACEIT y Leetify.',
+        category: 'web', icon: 'web', tech: ['TypeScript', 'Steam', 'FACEIT'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-10-23T16:36:51Z', pushedAt: '2026-10-23T16:36:51Z',
+        repoUrl: null, demoUrl: 'https://cs2-trustscore.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-psdatabase', name: 'ps_database', title: 'PS Database',
+        description: 'Panel web y base de datos para gestionar scripts premium de FiveM.',
+        category: 'fivem', icon: 'fivem', tech: ['TypeScript', 'FiveM', 'SQL'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-10-14T11:15:33Z', pushedAt: '2026-10-14T11:15:33Z',
+        repoUrl: null, demoUrl: 'https://psdatabase.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-premiumscripting', name: 'premium-scripting-web', title: 'Premium Scripting',
+        description: 'Web comercial para vender scripts premium de FiveM: catálogo y planes.',
+        category: 'web', icon: 'web', tech: ['TypeScript', 'FiveM', 'Web'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-05-31T18:12:46Z', pushedAt: '2026-05-31T18:12:46Z',
+        repoUrl: null, demoUrl: 'https://premium-scripting-web.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    },
+    {
+        id: 'private-menuqr', name: 'MenuQR', title: 'MenuQR',
+        description: 'Menú digital QR multilingüe para restaurantes, con carta editable y vista móvil.',
+        category: 'web', icon: 'web', tech: ['TypeScript', 'QR', 'Web'],
+        language: 'TypeScript', stars: 0, updatedAt: '2026-04-26T18:07:00Z', pushedAt: '2026-04-26T18:07:00Z',
+        repoUrl: null, demoUrl: 'https://menu-qr-one-beta.vercel.app/', hasPages: false,
+        status: 'Código privado', topics: [], isPrivate: true
+    }
+];
+
+const TITLE_OVERRIDES = {
+    'cegielnia.com': 'Ceramika Sośnica',
+    'cs_gamglinb_site': 'SkinDrop CS2',
+    'HeadsUpRoblox': 'Heads Up! Mountain Mayhem',
+    'OpenSuperMarketWebSim': 'Supermarket Tycoon',
+    'ps-anticheat-dashboard': 'PS Anticheat Dashboard',
+    'ps_anticheat_docs': 'PS Anticheat Docs',
+    'ps_scripts-documentation': 'Documentación de scripts',
+    'talleres-manes-web': 'Talleres Mañes',
+    'TwitchDowloader': 'Twitch Downloader'
+};
+
+const DESCRIPTION_OVERRIDES = {
+    'Amplya-In-Out': 'App Android para fichar entradas y salidas laborales.',
+    'cegielnia.com': 'Web de Ceramika Sośnica, fábrica de ladrillo y cerámica desde 1925.',
+    'check-space': 'Visualizador de disco para Windows y Linux: descubre qué ocupa tu almacenamiento.',
+    'correturnos-pamesa': 'Digitaliza la plantilla Excel de turnos con cálculos automáticos y exportación CSV.',
+    'cs_gamglinb_site': 'SkinDrop: explora y compara skins de CS2.',
+    'fit-track-android': 'App Android para registrar entrenamientos y seguir la progresión.',
+    'HeadsUpRoblox': 'Juego cooperativo de Roblox para 2–8 jugadores, en desarrollo activo.',
+    'JARVIS': 'Asistente personal en Python para automatizar tareas y consultas.',
+    'nutriTrack': 'App Android para seguimiento nutricional.',
+    'openfy': 'Reproductor de playlists open source para Android con importación desde YouTube y Spotify.',
+    'OpenSuperMarketWebSim': 'Simulador de gestión de supermercado jugable en el navegador.',
+    'ps-anticheat-dashboard': 'Panel web del anticheat de FiveM: registros, sanciones y estadísticas.',
+    'ps_anticheat_docs': 'Documentación del anticheat ps_anticheat: instalación y configuración.',
+    'ps_scripts-documentation': 'Documentación de los scripts premium de FiveM, con guías de instalación.',
+    'pyLearn': 'Web para aprender Python jugando.',
+    'realtime-translate': 'Traducción en tiempo real polaco → español para Android.',
+    'SEO-Analyzer': 'Analiza cualquier página y detecta mejoras SEO al instante.',
+    'talleres-manes-web': 'Sitio web oficial de Talleres Mañes.',
+    'Twitch-bot-viewer': 'Monitoriza viewers y actividad de canales de Twitch.',
+    'TwitchDowloader': 'Descarga streams completos de Twitch para conservarlos o editarlos.'
+};
+
+// Hosts known to allow iframe embedding (no X-Frame-Options / frame-ancestors)
+const FRAMEABLE_HOSTS = ['pausiar.github.io', 'cegielnia.com', 'web-tau-two-22.vercel.app'];
+
+function isFrameable(url) {
+    try {
+        const host = new URL(url).hostname;
+        return FRAMEABLE_HOSTS.includes(host) || host.endsWith('.github.io');
+    } catch { return false; }
+}
 
 // Category mapping for filtering
 const CATEGORY_KEYWORDS = {
     web: ['web', 'site', 'landing', 'dashboard', 'html', 'css', 'javascript', 'typescript', 'frontend', 'vercel', 'pages'],
     android: ['android', 'kotlin', 'mobile', 'app', 'track', 'fit'],
-    automation: ['automation', 'tool', 'utility', 'script', 'python', 'workflow', 'ai', 'translate', 'check-space', 'twitch'],
+    automation: ['automation', 'tool', 'utility', 'script', 'python', 'workflow', 'translate', 'check-space', 'twitch'],
     fivem: ['fivem', 'lua', 'ps_', 'ox_', 'anticheat', 'carcrash', 'noradio', 'multijob', 'scoreboard', 'antiVDM', 'target', 'suicide', 'ammurobery', 'suelo', 'antitank', 'inventory', 'appearance', 'announces', 'reports', 'okok', 'ec_', 'bablo', 'mapeados', 'illenium', 'lux', 'nova'],
     docs: ['doc', 'documentation', 'docs', 'guide', 'manual']
 };
@@ -165,8 +261,9 @@ function getProjectCategory(repo) {
     const topics = repo.topics || [];
     const allText = `${name} ${desc} ${lang} ${topics.join(' ')}`.toLowerCase();
     
-    for (const [category, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
-        for (const kw of keywords) {
+    // Docs first: a documentation site written in HTML would otherwise match web
+    for (const category of ['docs', 'fivem', 'android', 'automation', 'web']) {
+        for (const kw of CATEGORY_KEYWORDS[category]) {
             if (allText.includes(kw.toLowerCase())) return category;
         }
     }
@@ -299,14 +396,13 @@ function processProjects(repos) {
         .filter(repo => !repo.private)
         .map(repo => {
             const category = getProjectCategory(repo);
-            const hasLivePreview = LIVE_PREVIEWS[repo.name] !== undefined;
             const previewUrl = LIVE_PREVIEWS[repo.name] || (repo.homepage || '').trim();
             
             return {
                 id: repo.id,
                 name: repo.name,
-                title: formatTitle(repo.name),
-                description: repo.description || 'Sin descripción disponible',
+                title: TITLE_OVERRIDES[repo.name] || formatTitle(repo.name),
+                description: DESCRIPTION_OVERRIDES[repo.name] || repo.description || 'Sin descripción disponible',
                 category,
                 icon: getProjectIcon(category, repo),
                 tech: extractTech(repo),
@@ -318,9 +414,18 @@ function processProjects(repos) {
                 demoUrl: previewUrl && isValidUrl(previewUrl) ? previewUrl : null,
                 hasPages: repo.has_pages,
                 status: getProjectStatus(repo),
-                topics: repo.topics || []
+                topics: repo.topics || [],
+                isPrivate: false
             };
         })
+        .sort((a, b) => new Date(b.pushedAt) - new Date(a.pushedAt));
+}
+
+/**
+ * Merge API repos with curated private projects
+ */
+function mergeProjects(repos) {
+    return [...CURATED_PROJECTS, ...processProjects(repos)]
         .sort((a, b) => new Date(b.pushedAt) - new Date(a.pushedAt));
 }
 
@@ -376,12 +481,15 @@ function renderProjects(projects) {
     }
     
     projectsGrid.innerHTML = projects.map((project, index) => {
-        const links = [
-            `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de ${project.title}" class="repo-link">${svgIcon('web')}</a>`
-        ];
+        const links = [];
         
         if (project.demoUrl) {
-            links.unshift(`<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Ver demo en vivo de ${project.title}" class="preview-link preview-btn" data-preview="${project.demoUrl}">${svgIcon('web')}</a>`);
+            const frameable = isFrameable(project.demoUrl);
+            links.push(`<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${frameable ? 'Ver vista previa' : 'Abrir demo en pestaña nueva'} de ${escapeHtml(project.title)}" class="preview-link preview-btn" data-preview="${escapeHtml(project.demoUrl)}">${svgIcon('external')}</a>`);
+        }
+        
+        if (project.repoUrl) {
+            links.push(`<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de ${escapeHtml(project.title)}" class="repo-link">${svgIcon('github')}</a>`);
         }
         
         return `
@@ -400,21 +508,14 @@ function renderProjects(projects) {
         `;
     }).join('');
     
-    // Add click handlers for preview links
+    // Preview links only open the modal for embeddable sites; the rest open in a new tab
     projectsGrid.querySelectorAll('.preview-link').forEach(link => {
         link.addEventListener('click', (e) => {
-            e.preventDefault();
             const previewUrl = link.dataset.preview;
+            if (!isFrameable(previewUrl)) return;
+            e.preventDefault();
             const card = link.closest('.project-card');
-            const projectName = card.dataset.name;
-            openModal(projectName, previewUrl);
-        });
-    });
-    
-    // Add click handlers for repo links
-    projectsGrid.querySelectorAll('.repo-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            // Allow default behavior (opens in new tab)
+            openModal(card.dataset.name, previewUrl);
         });
     });
     
@@ -461,7 +562,7 @@ function openModal(projectName, previewUrl) {
     selectedProject = project;
     
     // Set preview content
-    if (previewUrl && isValidUrl(previewUrl)) {
+    if (previewUrl && isValidUrl(previewUrl) && isFrameable(previewUrl)) {
         modalPreview.innerHTML = `<iframe src="${previewUrl}" title="Vista previa de ${project.title}" loading="lazy"></iframe>`;
     } else {
         modalPreview.innerHTML = `
@@ -481,9 +582,11 @@ function openModal(projectName, previewUrl) {
     // Links
     const links = [];
     if (project.demoUrl) {
-        links.push(`<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="primary">${svgIcon('web')} Ver Demo</a>`);
+        links.push(`<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="primary">${svgIcon('external')} Ver Demo</a>`);
     }
-    links.push(`<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="secondary">${svgIcon('web')} Ver Código</a>`);
+    if (project.repoUrl) {
+        links.push(`<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="secondary">${svgIcon('github')} Ver Código</a>`);
+    }
     modalLinks.innerHTML = links.join('');
     
     modal.hidden = false;
@@ -559,9 +662,10 @@ function updateStats(repos) {
     // Latest repos list
     if (latestRepos) {
         const latest = publicRepos
+            .filter(r => !isCourseWork(r))
             .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
             .slice(0, 8)
-            .map(r => `<span>${escapeHtml(r.name)}</span>`)
+            .map(r => `<span>${escapeHtml(TITLE_OVERRIDES[r.name] || r.name)}</span>`)
             .join('');
         latestRepos.innerHTML = latest;
     }
@@ -668,29 +772,16 @@ async function init() {
     // Fetch repos
     const repos = await fetchRepos();
     
+    allProjects = mergeProjects(repos);
+    filteredProjects = allProjects;
+    
     if (repos.length > 0) {
-        // Process and filter
-        allProjects = processProjects(repos);
-        filteredProjects = allProjects;
-        
-        // Update stats
         updateStats(repos);
-        
-        // Render projects
-        if (projectsLoading) projectsLoading.style.display = 'none';
-        if (projectsGrid) projectsGrid.style.display = 'grid';
-        renderProjects(filteredProjects);
-    } else {
-        // Fallback: show error state
-        if (projectsLoading) {
-            projectsLoading.innerHTML = `
-                <div style="text-align:center;color:var(--muted);">
-                    <svg viewBox="0 0 24 24" style="width:48px;height:48px;margin:0 auto 16px;opacity:0.5;" aria-hidden="true"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    <p>No se pudieron cargar los proyectos. <button class="btn btn-secondary" onclick="location.reload()" style="margin-left:8px;padding:8px 16px;">Reintentar</button></p>
-                </div>
-            `;
-        }
     }
+    
+    if (projectsLoading) projectsLoading.style.display = 'none';
+    if (projectsGrid) projectsGrid.style.display = 'grid';
+    renderProjects(filteredProjects);
     
     // Initialize UI components
     initNav();
@@ -715,4 +806,4 @@ if (document.readyState === 'loading') {
 }
 
 // Export for debugging
-window.PortfolioApp = { allProjects, filterProjects, openModal, closeModal };
+window.PortfolioApp = { getProjects: () => allProjects, filterProjects, openModal, closeModal };

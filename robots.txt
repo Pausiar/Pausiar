@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pausiar.github.io/sitemap.xml
+Sitemap: https://pausiar.github.io/Pausiar/sitemap.xml
