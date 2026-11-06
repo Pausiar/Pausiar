@@ -8,8 +8,10 @@ Este repositorio sirve una web estática desde la raíz del repo:
 
 - `index.html`: portfolio principal con hero, proyectos filtrados, snapshot GitHub, servicios, stack, about y contacto.
 - `assets/css/style.css`: estilos completos del portfolio y páginas legales (dark/light, responsive, animaciones).
-- `assets/js/app.js`: navegación responsive, fetch dinámico de proyectos desde GitHub API, proyectos privados curados con demo, filtrado por categorías (web, android, automation, fivem, docs), exclusión de repos de curso (DAM), modal de vista previa con iframe solo para sitios que lo permiten, caché localStorage 30 min.
+- `assets/js/app.js`: navegación responsive, fetch dinámico de proyectos desde GitHub API, proyectos privados curados con demo, filtrado por categorías (web, android, automation, fivem, docs), exclusión de repos de curso (DAM), tarjetas con miniatura (captura, vista previa en vivo por iframe diferido o reserva con monograma), modal de vista previa con iframe solo para sitios que lo permiten, caché localStorage 30 min.
 - `assets/js/three-scene.js`: fondo 3D con Three.js (partículas, geometrías flotantes, parallax mouse/scroll).
+- `assets/img/avatar.png`: foto de perfil usada en el header (marca) y en el panel de perfil del hero.
+- `assets/img/shots/`: capturas 16:10 de las tarjetas de proyecto (ver su `README.md` para añadirlas).
 - `legal/`: privacidad, cookies, aviso legal y términos de uso (RGPD, LSSI-CE, LOPD-GDD).
 - `robots.txt` y `sitemap.xml`: SEO básico para GitHub Pages.
 

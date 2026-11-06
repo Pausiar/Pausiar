@@ -80,6 +80,26 @@ const LIVE_PREVIEWS = {
     'OpenSuperMarketWebSim': 'https://pausiar.github.io/OpenSuperMarketWebSim/'
 };
 
+// Card screenshots: drop a 16:10 image (ideally 1280x800) in assets/img/shots/
+// and map the repo name here, e.g. 'talleres-manes-web': 'assets/img/shots/talleres-manes-web.png'.
+// Projects without a screenshot fall back to a live iframe preview (when the site allows
+// being embedded) or to a placeholder tile.
+const SCREENSHOTS = {
+    'CS_ProstackProject': 'assets/img/shots/CS_ProstackProject.webp',
+    'MenuQR': 'assets/img/shots/MenuQR.webp',
+    'SEO-Analyzer': 'assets/img/shots/SEO-Analyzer.webp',
+    'TwitchDowloader': 'assets/img/shots/TwitchDowloader.webp',
+    'cs2-trustscore': 'assets/img/shots/cs2-trustscore.webp',
+    'cs_gamglinb_site': 'assets/img/shots/cs_gamglinb_site.webp',
+    'premium-scripting-web': 'assets/img/shots/premium-scripting-web.webp',
+    'ps_database': 'assets/img/shots/ps_database.webp',
+    'web-organic-growth': 'assets/img/shots/web-organic-growth.webp'
+};
+
+// Virtual viewport used to render live previews inside the cards
+const LIVE_PREVIEW_WIDTH = 1280;
+const LIVE_PREVIEW_HEIGHT = 800;
+
 // Private repos with a public demo; the code link is intentionally omitted
 const CURATED_PROJECTS = [
     {
@@ -465,6 +485,107 @@ function svgIcon(name) {
 }
 
 /**
+ * Short project monogram (used by the card placeholder)
+ */
+function projectInitials(title) {
+    return title.split(/[\s_-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'P';
+}
+
+/**
+ * Media shown at the top of a project card: screenshot, live preview or placeholder
+ */
+function renderThumbMedia(project, options = {}) {
+    const title = escapeHtml(project.title);
+    const shot = options.skipShot ? null : SCREENSHOTS[project.name];
+
+    if (shot) {
+        return `<img class="project-shot" src="${escapeHtml(shot)}" alt="Captura de ${title}" loading="lazy" decoding="async">`;
+    }
+
+    if (project.demoUrl && isFrameable(project.demoUrl)) {
+        return `<iframe class="project-live" data-src="${escapeHtml(project.demoUrl)}" title="Vista previa en vivo de ${title}" width="${LIVE_PREVIEW_WIDTH}" height="${LIVE_PREVIEW_HEIGHT}" scrolling="no" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>`;
+    }
+
+    return `<div class="project-thumb-fallback" aria-hidden="true">
+            <span class="project-thumb-mono">${escapeHtml(projectInitials(project.title))}</span>
+            <span class="project-thumb-label">${project.demoUrl ? 'Demo disponible' : 'Sin captura'}</span>
+        </div>`;
+}
+
+/**
+ * Card thumbnail with badge and click target
+ */
+function renderThumb(project, options = {}) {
+    const hasShot = !options.skipShot && Boolean(SCREENSHOTS[project.name]);
+    const isLive = Boolean(project.demoUrl) && isFrameable(project.demoUrl);
+    const badge = hasShot ? 'Captura' : isLive ? 'Vista en vivo' : project.demoUrl ? 'Demo' : 'Sin preview';
+    const title = escapeHtml(project.title);
+
+    let open = '';
+    if (project.demoUrl) {
+        open = isLive
+            ? `<button class="project-thumb-open" type="button" data-preview="${escapeHtml(project.demoUrl)}" aria-label="Abrir vista previa de ${title}"><span>Abrir preview</span></button>`
+            : `<a class="project-thumb-open" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir demo de ${title} en una pestaña nueva"><span>Abrir demo</span></a>`;
+    }
+
+    return `<div class="project-thumb" data-name="${escapeHtml(project.name)}">
+            ${renderThumbMedia(project, options)}
+            ${open}
+            <span class="project-thumb-badge${isLive ? ' is-live' : ''}">${badge}</span>
+        </div>`;
+}
+
+/**
+ * Scale the 1280x800 preview iframes down to the card width
+ */
+function scaleLiveFrame(frame) {
+    const thumb = frame.parentElement;
+    const width = thumb ? thumb.clientWidth : 0;
+    if (!width) return;
+    frame.style.transform = `scale(${width / LIVE_PREVIEW_WIDTH})`;
+}
+
+function scaleLivePreviews() {
+    projectsGrid.querySelectorAll('.project-live').forEach(scaleLiveFrame);
+}
+
+/**
+ * Only load a card preview once it is close to the viewport
+ */
+let livePreviewObserver = null;
+
+function observeLivePreviews() {
+    if (livePreviewObserver) livePreviewObserver.disconnect();
+    const frames = projectsGrid.querySelectorAll('.project-live[data-src]');
+    if (!frames.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        frames.forEach(loadLivePreview);
+        return;
+    }
+
+    livePreviewObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            livePreviewObserver.unobserve(entry.target);
+            loadLivePreview(entry.target);
+        });
+    }, { rootMargin: '300px 0px', threshold: 0 });
+
+    frames.forEach(frame => {
+        scaleLiveFrame(frame);
+        livePreviewObserver.observe(frame);
+    });
+}
+
+function loadLivePreview(frame) {
+    const url = frame.dataset.src;
+    if (!url) return;
+    delete frame.dataset.src;
+    frame.src = url;
+}
+
+/**
  * Render project cards
  */
 function renderProjects(projects) {
@@ -494,16 +615,22 @@ function renderProjects(projects) {
         
         return `
             <article class="project-card reveal" data-category="${project.category}" data-name="${project.name}" style="transition-delay: ${index * 50}ms">
-                <div class="project-top">
-                    <div class="project-icon">${svgIcon(project.icon)}</div>
-                    <div class="project-links">
-                        ${links.join('')}
+                ${renderThumb(project)}
+                <div class="project-body">
+                    <div class="project-top">
+                        <div class="project-icon" aria-hidden="true">${svgIcon(project.icon)}</div>
+                        <div class="project-links">
+                            ${links.join('')}
+                        </div>
+                    </div>
+                    <h3>${escapeHtml(project.title)}</h3>
+                    <p>${escapeHtml(project.description)}</p>
+                    <div class="project-tech">${project.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+                    <div class="project-meta">
+                        <span class="project-status">${escapeHtml(project.status)}</span>
+                        <span class="project-updated">${formatDate(project.pushedAt)}</span>
                     </div>
                 </div>
-                <h3>${escapeHtml(project.title)}</h3>
-                <p>${escapeHtml(project.description)}</p>
-                <div class="project-tech">${project.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
-                <span class="project-status">${project.status}</span>
             </article>
         `;
     }).join('');
@@ -518,9 +645,22 @@ function renderProjects(projects) {
             openModal(card.dataset.name, previewUrl);
         });
     });
+
+    // Missing screenshot file: fall back to a live preview or a placeholder tile
+    projectsGrid.querySelectorAll('.project-shot').forEach(img => {
+        img.addEventListener('error', () => {
+            const thumb = img.closest('.project-thumb');
+            const project = thumb && allProjects.find(p => p.name === thumb.dataset.name);
+            if (!thumb || !project) return;
+            thumb.outerHTML = renderThumb(project, { skipShot: true });
+            observeLivePreviews();
+        });
+    });
     
-    // Trigger reveal animations
+    // Trigger reveal animations and size the live previews
     requestAnimationFrame(() => {
+        scaleLivePreviews();
+        observeLivePreviews();
         projectsGrid.querySelectorAll('.project-card.reveal').forEach((card, i) => {
             setTimeout(() => card.classList.add('is-visible'), i * 50);
         });
@@ -748,6 +888,27 @@ function initFilters() {
 }
 
 /**
+ * Card thumbnail interactions (delegated, since cards are re-rendered when filtering)
+ */
+function initProjectThumbs() {
+    if (!projectsGrid) return;
+
+    projectsGrid.addEventListener('click', (e) => {
+        const opener = e.target.closest('.project-thumb-open[data-preview]');
+        if (!opener) return;
+        e.preventDefault();
+        const card = opener.closest('.project-card');
+        if (card) openModal(card.dataset.name, opener.dataset.preview);
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(scaleLivePreviews, 150);
+    });
+}
+
+/**
  * Initialize modal
  */
 function initModal() {
@@ -788,6 +949,7 @@ async function init() {
     initReveal();
     initFilters();
     initModal();
+    initProjectThumbs();
     
     // Handle hash navigation
     if (window.location.hash) {
