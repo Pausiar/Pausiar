@@ -1,36 +1,31 @@
-# Pausiar
+# Pau Silvestre Arnandis
 
-Portfolio personal `https://pausiar.github.io/Pausiar/`
+**Desarrollador full-stack** · Castellón, España · «Pausiar»
 
-**Proyectos privados con demo:**
-- `NitroFlow` — Optimizador inteligente para Windows (TypeScript, Vercel)
-- `CS_ProstackProject` — Analítica de equipo y estrategias para CS2 (TypeScript, Vercel)
-- `cs2-trustscore` — Trust Score de CS2 con Steam, FACEIT y Leetify (TypeScript, Vercel)
-- `ps_database` — Panel y base de datos para scripts FiveM (TypeScript, Vercel)
-- `MenuQR` — Menú digital QR multilingüe para restaurantes (TypeScript, Vercel)
-- `web-organic-growth` — OrganicGrowth AI: SEO y GEO con IA (TypeScript, Vercel)
-- `premium-scripting-web` — Web comercial de scripts premium (TypeScript, Vercel)
+Soy técnico superior en Desarrollo de Aplicaciones Multiplataforma y actualmente curso la especialización en Inteligencia Artificial y Big Data. Desarrollo aplicaciones web, aplicaciones Android, automatizaciones y scripts, y disfruto aprendiendo tecnologías nuevas.
 
-**Selección pública:**
+## Experiencia
 
-- `talleres-manes-web` — Sitio web oficial cliente (CSS, GitHub Pages)
-- `ps_scripts-documentation` — Docs de scripts premium (HTML, GitHub Pages)
-- `openfy` — Reproductor de playlists open source para Android (Kotlin, GitHub Pages)
-- `check-space` — Visualizador de almacenamiento (JS, GitHub Pages)
-- `fit-track-android` — App Android de entrenamientos (Kotlin, GitHub Pages)
-- `realtime-translate` — Traducción polaco → español en tiempo real (Kotlin, GitHub Pages)
-- `correturnos-pamesa` — Digitalización de turnos con exportación CSV (Kotlin, GitHub Pages)
-- `Amplya-In-Out` — App Android de fichaje laboral (CSS, GitHub Pages)
-- `JARVIS` — Asistente personal en Python
-- `Twitch-bot-viewer` — Monitor de viewers de Twitch (Python)
-- `TwitchDowloader` — Descarga de streams completos de Twitch (HTML, Vercel)
-- `cegielnia.com` — Web de Ceramika Sośnica (TypeScript)
-- `ps-anticheat-dashboard` — Panel del anticheat de FiveM (JS, GitHub Pages)
-- `ps_anticheat_docs` — Documentación del anticheat ps_anticheat (HTML, GitHub Pages)
-- `nutriTrack` — App Android de seguimiento nutricional (Kotlin)
-- `SEO-Analyzer` — Analizador SEO online (JS, Vercel)
-- `pyLearn` — Web para aprender Python jugando (TypeScript, GitHub Pages)
-- `OpenSuperMarketWebSim` — Supermarket Tycoon, simulador de gestión (TypeScript, GitHub Pages)
-- `cs_gamglinb_site` — SkinDrop CS2 (JavaScript, Vercel)
-- `HeadsUpRoblox` — Juego cooperativo de Roblox en desarrollo (Lua)
+- **Amplya, Ingeniería del Software** (prácticas, 2026): rediseño de páginas web, desarrollo de una aplicación Android y automatizaciones con IA.
+- **Mikrozet, Breslavia, Polonia** (prácticas Erasmus, 2026): reparación de ordenadores y dispositivos móviles, y creación de una página web.
+- **WantedRP** (responsable de programación, 2025–2026): desarrollo de scripts a medida y coordinación del equipo de programación.
+- **Talleres Mañes Fanfelle** (prácticas, 2025): creación de la web corporativa.
 
+## Formación
+
+- Curso de especialización en Inteligencia Artificial y Big Data, IES Benigasló (2026 – actualidad).
+- Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, IES Benigasló (2024 – 2026).
+- Curso avanzado de Sistemas Microinformáticos y Redes, MasterD Castellón (2023 – 2025).
+- Bachillerato de Ciencias, IES Llombai (2022 – 2024).
+
+## Tecnologías
+
+Java · Python · JavaScript · TypeScript y React · Lua · C++ · SQL · Kotlin · C# · Rust · Unreal Engine 5
+
+## Idiomas
+
+Valenciano (nativo, B2 JQCV) · Español · Inglés (C1, Pearson)
+
+## Contacto
+
+[Portfolio](https://pausiar.github.io/Pausiar/) · [GitHub](https://github.com/Pausiar) · [ogpausiar@gmail.com](mailto:ogpausiar@gmail.com)
