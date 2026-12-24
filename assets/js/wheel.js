@@ -8,8 +8,8 @@
   const BUILD = 4;          // distancia a la que se crean las caras y se pide la imagen
   const CIRCULAR_MIN = 7;
   const MAX_LAG = 2.5;      // pasos pendientes antes de ignorar más pulsaciones
-  const CATEGORIES = ['web', 'android', 'automation', 'fivem', 'docs'];
-  const TONES = { web: 'sky', docs: 'sky', android: 'sand', automation: 'sand', fivem: 'sand' };
+  const CATEGORIES = ['web', 'games', 'android', 'windows', 'automation', 'fivem', 'docs'];
+  const TONES = { web: 'sky', docs: 'sky', games: 'sky', android: 'sand', windows: 'sand', automation: 'sand', fivem: 'sand' };
   const SOUND_KEY = 'pausiar_sound';
 
   const ICONS = {
@@ -18,6 +18,8 @@
     automation: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
     fivem: '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M17.5 13.5v.01"/>',
     docs: '<path d="M6 2.5h8l4.5 4.5v14.5H6zM14 2.5V7h4.5M9 12h6M9 16h6"/>',
+    games: '<path d="M7.5 8.5h9a4.5 4.5 0 0 1 4.4 5.4l-.4 1.7a2.2 2.2 0 0 1-3.9.7l-1.8-2.3H9.2l-1.8 2.3a2.2 2.2 0 0 1-3.9-.7l-.4-1.7A4.5 4.5 0 0 1 7.5 8.5z"/><path d="M7.5 11.5v3M6 13h3M15.5 12.8h.01M17.8 14.6h.01"/>',
+    windows: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M7 7h.01M10 7h.01"/>',
     prev: '<path d="m14.5 5-7 7 7 7"/>',
     next: '<path d="m9.5 5 7 7-7 7"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -31,6 +33,7 @@
       'wheel.label': 'Proyectos', 'wheel.role': 'carrusel', 'wheel.filters': 'Filtrar proyectos',
       'wheel.cat.all': 'Todos', 'wheel.cat.web': 'Web', 'wheel.cat.android': 'Android',
       'wheel.cat.automation': 'Automatización', 'wheel.cat.fivem': 'FiveM', 'wheel.cat.docs': 'Documentación',
+      'wheel.cat.games': 'Juegos', 'wheel.cat.windows': 'Apps Windows',
       'wheel.sound': 'Sonido', 'wheel.prev': 'Cartucho anterior', 'wheel.next': 'Cartucho siguiente',
       'wheel.insert': 'Insertar cartucho', 'wheel.loading': 'Cargando proyectos…',
       'wheel.empty': 'No hay proyectos que mostrar.', 'wheel.close': 'Cerrar y expulsar el cartucho',
@@ -44,6 +47,7 @@
       'wheel.label': 'Projects', 'wheel.role': 'carousel', 'wheel.filters': 'Filter projects',
       'wheel.cat.all': 'All', 'wheel.cat.web': 'Web', 'wheel.cat.android': 'Android',
       'wheel.cat.automation': 'Automation', 'wheel.cat.fivem': 'FiveM', 'wheel.cat.docs': 'Documentation',
+      'wheel.cat.games': 'Games', 'wheel.cat.windows': 'Windows apps',
       'wheel.sound': 'Sound', 'wheel.prev': 'Previous cartridge', 'wheel.next': 'Next cartridge',
       'wheel.insert': 'Insert cartridge', 'wheel.loading': 'Loading projects…',
       'wheel.empty': 'No projects to show.', 'wheel.close': 'Close and eject the cartridge',

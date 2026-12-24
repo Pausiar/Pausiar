@@ -68,7 +68,7 @@
             'hero.tagline': 'Full-stack developer: I build websites, apps and automations.',
             'hero.projects': 'View projects',
             'hero.contact': 'Get in touch',
-            'hero.altMenu': 'MenuQR home page, a digital QR code menu for restaurants',
+            'hero.altCover': 'Premium Scripting home page, a sales website',
             'hero.altPro': 'ProStack home page, an analysis platform for CS2 teams',
             'hero.altPhone': 'Mobile view of Twitch VOD Downloader, a tool to download Twitch videos',
             'projects.eyebrow': 'Projects',

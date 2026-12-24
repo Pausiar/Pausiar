@@ -65,7 +65,10 @@ const EXCLUDE_PATTERNS = [
     /^web-musica$/i,
     /^copilot-agents$/i,
     /^NIMChat$/i,
-    /^Pausiar$/i
+    /^Pausiar$/i,
+    // Ya dentro de la ficha "Heads Up!"
+    /^HeadsUpRoblox$/i,
+    /^Heads-Up-Wiki$/i
 ];
 
 // Demo URLs for repos whose GitHub homepage is missing or outdated
@@ -85,14 +88,31 @@ const LIVE_PREVIEWS = {
 // Card screenshots: drop a 16:10 image (ideally 1280x800) in assets/img/shots/
 // and map the repo name here. See assets/img/shots/README.md.
 const SCREENSHOTS = {
+    'Amplya-In-Out': 'assets/img/shots/Amplya-In-Out.webp',
     'CS_ProstackProject': 'assets/img/shots/CS_ProstackProject.webp',
-    'MenuQR': 'assets/img/shots/MenuQR.webp',
+    'Heads-Up': 'assets/img/shots/Heads-Up.webp',
+    'JARVIS': 'assets/img/shots/JARVIS.webp',
+    'NitroFlow': 'assets/img/shots/NitroFlow.webp',
+    'OpenSuperMarketWebSim': 'assets/img/shots/OpenSuperMarketWebSim.webp',
+    'RobRunGuide': 'assets/img/shots/RobRunGuide.webp',
     'SEO-Analyzer': 'assets/img/shots/SEO-Analyzer.webp',
     'TwitchDowloader': 'assets/img/shots/TwitchDowloader.webp',
+    'check-space': 'assets/img/shots/check-space.webp',
+    'correturnos-pamesa': 'assets/img/shots/correturnos-pamesa.webp',
     'cs2-trustscore': 'assets/img/shots/cs2-trustscore.webp',
     'cs_gamglinb_site': 'assets/img/shots/cs_gamglinb_site.webp',
+    'datacenter-tycoon': 'assets/img/shots/datacenter-tycoon.webp',
+    'fit-track-android': 'assets/img/shots/fit-track-android.webp',
+    'openCam': 'assets/img/shots/openCam.webp',
+    'openfy': 'assets/img/shots/openfy.webp',
     'premium-scripting-web': 'assets/img/shots/premium-scripting-web.webp',
+    'proyecto-final-school-bus': 'assets/img/shots/proyecto-final-school-bus.webp',
     'ps_database': 'assets/img/shots/ps_database.webp',
+    'ps_scripts-documentation': 'assets/img/shots/ps_scripts-documentation.webp',
+    'pyLearn': 'assets/img/shots/pyLearn.webp',
+    'realtime-translate': 'assets/img/shots/realtime-translate.webp',
+    'sink-or-sail_web': 'assets/img/shots/sink-or-sail_web.webp',
+    'talleres-manes-web': 'assets/img/shots/talleres-manes-web.webp',
     'web-organic-growth': 'assets/img/shots/web-organic-growth.webp'
 };
 
@@ -106,7 +126,7 @@ const CURATED_PROJECTS = [
     { name: 'NitroFlow', title: 'NitroFlow',
       description: { es: 'Optimizador inteligente para Windows: limpia y acelera el equipo sin configurar nada.',
                      en: 'Smart optimizer for Windows: cleans and speeds up your computer with no setup.' },
-      category: 'automation', tech: ['TypeScript', 'Windows', 'Web'], pushedAt: '2026-10-24T00:56:23Z',
+      category: 'windows', tech: ['TypeScript', 'Windows', 'Web'], pushedAt: '2026-10-24T00:56:23Z',
       demoUrl: 'https://web-tau-two-22.vercel.app/' },
     { name: 'web-organic-growth', title: 'OrganicGrowth AI',
       description: { es: 'Crecimiento orgánico con IA: SEO y GEO para posicionar negocios en buscadores y asistentes.',
@@ -128,21 +148,23 @@ const CURATED_PROJECTS = [
                      en: 'Sales website for premium FiveM scripts: catalog and plans.' },
       category: 'web', tech: ['TypeScript', 'FiveM', 'Web'], pushedAt: '2026-05-31T18:12:46Z',
       demoUrl: 'https://premium-scripting-web.vercel.app/' },
-    { name: 'MenuQR', title: 'MenuQR',
-      description: { es: 'Menú digital QR multilingüe para restaurantes, con carta editable y vista móvil.',
-                     en: 'Multilingual QR digital menu for restaurants, with an editable menu and mobile view.' },
-      category: 'web', tech: ['TypeScript', 'QR', 'Web'], pushedAt: '2026-04-26T18:07:00Z',
-      demoUrl: 'https://menu-qr-one-beta.vercel.app/' }
+    // Ficha única de Heads Up (Unreal + Roblox): reemplaza a sus repos públicos
+    { name: 'Heads-Up', title: 'Heads Up!',
+      description: { es: 'Juego cooperativo de supervivencia en el bosque, en Unreal Engine y en Roblox. Ambas versiones están en desarrollo.',
+                     en: 'Cooperative forest survival game, in Unreal Engine and Roblox. Both versions are in development.' },
+      category: 'games', tech: ['Unreal Engine', 'Roblox', 'Lua'], pushedAt: '2026-12-15T21:21:22Z', status: null,
+      isPrivate: false, repoUrl: 'https://github.com/Pausiar/HeadsUpRoblox',
+      demoUrl: 'https://pausiar.github.io/Heads-Up-Wiki/' }
 ];
 
 const TITLE_OVERRIDES = {
     'cegielnia.com': 'Ceramika Sośnica',
     'cs_gamglinb_site': 'SkinDrop CS2',
-    'HeadsUpRoblox': 'Heads Up! Mountain Mayhem',
     'OpenSuperMarketWebSim': 'Supermarket Tycoon',
     'ps-anticheat-dashboard': 'PS Anticheat Dashboard',
     'ps_anticheat_docs': 'PS Anticheat Docs',
     'ps_scripts-documentation': 'PS Scripts Docs',
+    'sink-or-sail_web': 'Sink or Sail',
     'talleres-manes-web': 'Talleres Mañes',
     'TwitchDowloader': 'Twitch Downloader'
 };
@@ -152,16 +174,22 @@ const DESCRIPTION_OVERRIDES = {
         en: 'Android app for clocking in and out of work.' },
     'cegielnia.com': { es: 'Web de Ceramika Sośnica, fábrica de ladrillo y cerámica desde 1925.',
         en: 'Website for Ceramika Sośnica, a brick and ceramics factory since 1925.' },
-    'check-space': { es: 'Visualizador de disco para Windows y Linux: descubre qué ocupa tu almacenamiento.',
-        en: 'Disk visualizer for Windows and Linux: find out what is taking up your storage.' },
+    'check-space': { es: 'App de Windows para revisar el espacio del disco: descubre qué archivos y carpetas ocupan más.',
+        en: 'Windows app to check disk space: find out which files and folders take up the most storage.' },
     'correturnos-pamesa': { es: 'Digitaliza la plantilla Excel de turnos con cálculos automáticos y exportación CSV.',
         en: 'Digitizes an Excel shift template with automatic calculations and CSV export.' },
     'cs_gamglinb_site': { es: 'SkinDrop: explora y compara skins de CS2.',
         en: 'SkinDrop: browse and compare CS2 skins.' },
+    'datacenter-tycoon': { es: 'Simulador de gestión de un centro de datos, jugable en el navegador.',
+        en: 'Data center management simulator, playable in the browser.' },
     'fit-track-android': { es: 'App Android para registrar entrenamientos y seguir la progresión.',
         en: 'Android app to log workouts and track progress.' },
-    'HeadsUpRoblox': { es: 'Juego cooperativo de Roblox para 2–8 jugadores, en desarrollo activo.',
-        en: 'Cooperative Roblox game for 2–8 players, in active development.' },
+    'openCam': { es: 'App de Windows que convierte tu móvil Android o iPhone en webcam, por USB o Wi-Fi. Libre y de código abierto.',
+        en: 'Windows app that turns your Android or iPhone into a webcam, over USB or Wi-Fi. Free and open source.' },
+    'OpenCroshair': { es: 'App de Windows hecha en Rust: pone miras personalizables sobre la pantalla mientras juegas.',
+        en: 'Windows app written in Rust: puts customizable crosshairs on screen while you play.' },
+    'proyecto-final-school-bus': { es: 'App Android para seguir el autobús escolar en tiempo real: el conductor comparte la ruta y las familias ven dónde está.',
+        en: 'Android app to follow the school bus in real time: the driver shares the route and families see where it is.' },
     'JARVIS': { es: 'Asistente personal para Windows escrito en Rust: HUD, voz manos libres, agente que controla el PC, memoria SQLite e IA local o en la nube.',
         en: 'Personal assistant for Windows written in Rust: HUD, hands-free voice, an agent that controls the PC, SQLite memory and local or cloud AI.' },
     'nutriTrack': { es: 'App Android para seguimiento nutricional.',
@@ -180,6 +208,8 @@ const DESCRIPTION_OVERRIDES = {
         en: 'Website for learning Python through play.' },
     'realtime-translate': { es: 'Traducción en tiempo real polaco → español para Android.',
         en: 'Real-time Polish → Spanish translation for Android.' },
+    'sink-or-sail_web': { es: 'Juego web en 3D de navegación: zarpa en un barco y evita hundirte.',
+        en: '3D web game about sailing: set off on a boat and avoid sinking.' },
     'SEO-Analyzer': { es: 'Analiza cualquier página y detecta mejoras SEO al instante.',
         en: 'Analyzes any page and spots SEO improvements instantly.' },
     'talleres-manes-web': { es: 'Sitio web oficial de Talleres Mañes.',
@@ -206,36 +236,36 @@ const CATEGORY_OVERRIDES = {
     'cegielnia.com': 'web',
     'SEO-Analyzer': 'web',
     'pyLearn': 'web',
-    'OpenSuperMarketWebSim': 'web',
     'cs_gamglinb_site': 'web',
-    'datacenter-tycoon': 'web',
-    'proyecto-final-school-bus': 'web',
-    'sink-or-sail_web': 'web',
+    'OpenSuperMarketWebSim': 'games',
+    'datacenter-tycoon': 'games',
+    'sink-or-sail_web': 'games',
+    'proyecto-final-school-bus': 'android',
     'openfy': 'android',
     'fit-track-android': 'android',
     'realtime-translate': 'android',
     'correturnos-pamesa': 'android',
     'Amplya-In-Out': 'android',
     'nutriTrack': 'android',
-    'check-space': 'automation',
+    'check-space': 'windows',
+    'openCam': 'windows',
+    'OpenCroshair': 'windows',
     'JARVIS': 'automation',
     'Twitch-bot-viewer': 'automation',
     'TwitchDowloader': 'automation',
-    'openCam': 'automation',
-    'OpenCroshair': 'automation',
     'ps-anticheat-dashboard': 'fivem',
-    'HeadsUpRoblox': 'fivem',
     'ps_scripts-documentation': 'docs',
     'ps_anticheat_docs': 'docs',
-    'Heads-Up-Wiki': 'docs',
     'RobRunGuide': 'docs'
 };
 
 // Category mapping for filtering
 const CATEGORY_KEYWORDS = {
     web: ['web', 'site', 'landing', 'dashboard', 'html', 'css', 'javascript', 'typescript', 'frontend', 'vercel', 'pages'],
+    games: ['game', 'juego', 'tycoon', 'simulator', 'roblox', 'unreal', 'godot', 'unity'],
+    windows: ['windows', 'win32', 'desktop', 'overlay'],
     android: ['android', 'kotlin', 'mobile', 'app', 'track', 'fit'],
-    automation: ['automation', 'tool', 'utility', 'python', 'workflow', 'translate', 'check-space', 'twitch'],
+    automation: ['automation', 'tool', 'utility', 'python', 'workflow', 'translate', 'twitch'],
     fivem: ['fivem', 'lua', 'ps_', 'ox_', 'anticheat', 'carcrash', 'noradio', 'multijob', 'scoreboard', 'antiVDM', 'target', 'suicide', 'ammurobery', 'suelo', 'antitank', 'inventory', 'appearance', 'announces', 'reports', 'okok', 'ec_', 'bablo', 'mapeados', 'illenium', 'lux', 'nova'],
     docs: ['doc', 'documentation', 'docs', 'guide', 'manual']
 };
@@ -263,9 +293,7 @@ const FALLBACK_REPOS = [
     ['TwitchDowloader', 'HTML', 'https://twitchdowloader.vercel.app'],
     ['openCam', 'Rust', 'https://pausiar.github.io/openCam/'],
     ['OpenCroshair', 'Rust', null],
-    ['HeadsUpRoblox', 'Lua', null],
     ['ps_scripts-documentation', 'HTML', 'https://pausiar.github.io/ps_scripts-documentation/'],
-    ['Heads-Up-Wiki', 'TypeScript', 'https://pausiar.github.io/Heads-Up-Wiki/'],
     ['RobRunGuide', 'JavaScript', 'https://pausiar.github.io/RobRunGuide/']
 ].map(([name, language, homepage]) => ({
     name, language, homepage, html_url: `https://github.com/${GITHUB_USERNAME}/${name}`
@@ -293,7 +321,7 @@ function getCategory(repo) {
     const lang = (repo.language || '').toLowerCase();
     const text = `${repo.name} ${repo.description || ''} ${lang} ${(repo.topics || []).join(' ')}`.toLowerCase();
     // Docs first: a documentation site written in HTML would otherwise match web
-    for (const category of ['docs', 'fivem', 'android', 'automation', 'web']) {
+    for (const category of ['docs', 'fivem', 'android', 'games', 'windows', 'automation', 'web']) {
         if (CATEGORY_KEYWORDS[category].some(kw => text.includes(kw.toLowerCase()))) return category;
     }
     if (['kotlin', 'java'].includes(lang)) return 'android';
@@ -351,13 +379,13 @@ function fromRepo(repo) {
 }
 
 const curated = CURATED_PROJECTS.map(p => toProject({
-    ...p, stars: 0, status: 'private', isPrivate: true, repoUrl: null, demoUrl: safeUrl(p.demoUrl)
+    stars: 0, status: 'private', isPrivate: true, repoUrl: null, ...p, demoUrl: safeUrl(p.demoUrl)
 }));
 const curatedNames = new Set(curated.map(p => p.name));
 
-// MenuQR opens the wheel; then projects with a screenshot, then newest, undated last
+// ProStack opens the wheel; then projects with a screenshot, then newest, undated last
 function byDate(a, b) {
-    return (b.name === 'MenuQR') - (a.name === 'MenuQR') || Boolean(b.shot) - Boolean(a.shot) || (Date.parse(b.pushedAt) || 0) - (Date.parse(a.pushedAt) || 0);
+    return (b.name === 'CS_ProstackProject') - (a.name === 'CS_ProstackProject') || Boolean(b.shot) - Boolean(a.shot) || (Date.parse(b.pushedAt) || 0) - (Date.parse(a.pushedAt) || 0);
 }
 
 // The curated entry wins over a public repo with the same name

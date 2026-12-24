@@ -28,4 +28,4 @@ Valenciano (nativo, B2 JQCV) · Español · Inglés (C1, Pearson)
 
 ## Contacto
 
-[Portfolio](https://pausiar.github.io/Pausiar/) · [GitHub](https://github.com/Pausiar) · [ogpausiar@gmail.com](mailto:ogpausiar@gmail.com)
+[Portfolio](https://pausiar.github.io/Pausiar/) · [GitHub](https://github.com/Pausiar) · [pausilvest@gmail.com](mailto:pausilvest@gmail.com)
